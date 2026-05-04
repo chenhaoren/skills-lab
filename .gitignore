@@ -3,3 +3,6 @@ dist/
 .git
 .DS_Store
 *.log
+site/.vitepress/cache/
+site/.vitepress/dist/
+site/package-lock.json
