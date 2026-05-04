@@ -4,9 +4,11 @@
   "description": "Skills Lab — Agent Skills 源码学习工坊",
   "type": "module",
   "scripts": {
+    "sync": "node scripts/sync.mjs",
     "dev": "vitepress dev .",
     "build": "vitepress build .",
-    "preview": "vitepress preview ."
+    "preview": "vitepress preview .",
+    "deploy": "node scripts/sync.mjs && vitepress build ."
   },
   "devDependencies": {
     "vitepress": "^1.6.3"

@@ -1,6 +1,107 @@
 import { defineConfig } from 'vitepress'
+import fs from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url'
+import { PROJECT_MAP, PROJECT_ORDER, NAV_PROJECTS } from './projects'
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const SITE_DIR = path.resolve(__dirname, '..')
 const base = '/skills-lab/'
+
+/* ══════════════════════════════════════════════
+   动态侧栏生成：扫描 site/ 下的项目目录
+   新增项目只需：目录 + PROJECT_MAP 条目
+   ══════════════════════════════════════════════ */
+
+/**
+ * 读取 markdown 文件的第一个 # 标题
+ */
+function getPageTitle(filePath: string): string {
+  try {
+    const content = fs.readFileSync(filePath, 'utf-8')
+    const match = content.match(/^#\s+(.+)/m)
+    return match ? match[1].trim() : path.basename(filePath, '.md')
+  } catch {
+    return path.basename(filePath, '.md')
+  }
+}
+
+/**
+ * 扫描 site/ 目录，按 PROJECT_ORDER 生成侧栏
+ */
+function buildSidebar(): Record<string, any[]> {
+  const sidebar: Record<string, any[]> = {}
+  const dirs = PROJECT_ORDER.filter((d) => {
+    const dirPath = path.join(SITE_DIR, d)
+    return fs.existsSync(dirPath) && fs.statSync(dirPath).isDirectory()
+  })
+
+  // 也包含 PROJECT_MAP 中但不在 PROJECT_ORDER 里的目录（新项目默认追加到最后）
+  const extraDirs = Object.keys(PROJECT_MAP).filter(
+    (d) => !PROJECT_ORDER.includes(d),
+  )
+  const allDirs = [...dirs, ...extraDirs]
+
+  for (const dir of allDirs) {
+    const dirPath = path.join(SITE_DIR, dir)
+    if (!fs.existsSync(dirPath) || !fs.statSync(dirPath).isDirectory()) continue
+
+    const files = fs
+      .readdirSync(dirPath)
+      .filter((f) => f.endsWith('.md'))
+      .sort()
+
+    if (files.length === 0) continue
+
+    const items = files.map((f) => ({
+      text: getPageTitle(path.join(SITE_DIR, dir, f)),
+      link: `/${dir}/${f.replace(/\.md$/, '')}`,
+    }))
+
+    sidebar[`/${dir}/`] = [
+      {
+        text: PROJECT_MAP[dir] || dir,
+        items,
+      },
+    ]
+  }
+
+  return sidebar
+}
+
+/* ══════════════════════════════════════════════
+   动态导航栏
+   ══════════════════════════════════════════════ */
+
+function buildNav(): Array<{ text: string; link: string }> {
+  const nav: Array<{ text: string; link: string }> = [
+    { text: '首页', link: '/' },
+  ]
+
+  for (const key of NAV_PROJECTS) {
+    const dirPath = path.join(SITE_DIR, key)
+    if (!fs.existsSync(dirPath) || !fs.statSync(dirPath).isDirectory()) continue
+
+    const files = fs
+      .readdirSync(dirPath)
+      .filter((f) => f.endsWith('.md'))
+      .sort()
+    if (files.length === 0) continue
+
+    const label = PROJECT_MAP[key] || key
+    const firstDoc = files[0].replace(/\.md$/, '')
+    nav.push({ text: label, link: `/${key}/${firstDoc}` })
+  }
+
+  return nav
+}
+
+/* ══════════════════════════════════════════════
+   VitePress 配置
+   ══════════════════════════════════════════════ */
+
+const sidebar = buildSidebar()
+const nav = buildNav()
 
 export default defineConfig({
   base,
@@ -17,7 +118,6 @@ export default defineConfig({
     ['link', { rel: 'icon', href: `${base}favicon.svg` }],
     ['meta', { property: 'og:title', content: 'Skills Lab — Agent Skills 源码学习工坊' }],
     ['meta', { property: 'og:description', content: '从零开始掌握 Agent Skills 生态系统的设计原理和工程实现' }],
-    // Google Fonts: Playfair Display for headings, Inter for body, JetBrains Mono for code
     ['link', {
       rel: 'stylesheet',
       href: 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap',
@@ -29,58 +129,9 @@ export default defineConfig({
 
     siteTitle: 'Skills Lab',
 
-    nav: [
-      { text: '首页', link: '/' },
-      { text: '学习路线图', link: '/guide/00-学习路线图' },
-      { text: 'Skills CLI', link: '/skills-cli/01-项目概览' },
-      { text: 'Superpowers', link: '/superpowers/01-完整开发方法论' },
-    ],
+    nav,
 
-    sidebar: {
-      '/guide/': [
-        {
-          text: '学习指南',
-          items: [
-            { text: '学习路线图', link: '/guide/00-学习路线图' },
-            { text: '全体系源码级拆解', link: '/guide/04-全体系源码级拆解' },
-          ],
-        },
-      ],
-
-      '/skills-cli/': [
-        {
-          text: 'Skills CLI 拆解',
-          items: [
-            { text: '项目概览', link: '/skills-cli/01-项目概览' },
-            { text: '源码级全拆解', link: '/skills-cli/02-源码级全拆解' },
-            { text: 'skills-zh 逐文件导读', link: '/skills-cli/03-skills-zh-逐文件导读' },
-          ],
-        },
-      ],
-
-      '/superpowers/': [
-        {
-          text: 'Superpowers 拆解',
-          items: [
-            { text: '完整开发方法论', link: '/superpowers/01-完整开发方法论' },
-            { text: '源码级全拆解', link: '/superpowers/02-源码级全拆解' },
-            { text: 'superpowers-zh 导读（上）', link: '/superpowers/03-superpowers-zh-导读_上' },
-            { text: 'superpowers-zh 导读（下）', link: '/superpowers/04-superpowers-zh-导读_下' },
-          ],
-        },
-      ],
-
-      '/cross/': [
-        {
-          text: '跨项目分析',
-          items: [
-            { text: '融会贯通', link: '/cross/01-融会贯通' },
-            { text: '可复用参考指南（上）', link: '/cross/02-可复用参考_上' },
-            { text: '可复用参考指南（下）', link: '/cross/03-可复用参考_下' },
-          ],
-        },
-      ],
-    },
+    sidebar,
 
     editLink: {
       pattern: 'https://github.com/chenhaoren/skills-lab/edit/main/docs/:path',
@@ -119,6 +170,6 @@ export default defineConfig({
   },
 
   ignoreDeadLinks: [
-    /\/tree\/main\/projects\//,   // GitHub 源码引用
+    /\/tree\/main\/projects\//,
   ],
 })
