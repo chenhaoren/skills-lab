@@ -1,156 +1,200 @@
 /* ═══════════════════════════════════════════
-   Skills Lab — 自定义暗色学术主题
+   Skills Lab — 极光白主题
+   极致克制，全靠排版和间距区分层级
    ═══════════════════════════════════════════ */
 
+/* ── 字体 ── */
 :root {
-  /* ── 字体 ── */
-  --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', monospace;
-  --vp-c-brand: #d4a04a;
-  --vp-c-brand-1: #d4a04a;
-  --vp-c-brand-2: #c08d30;
-  --vp-c-brand-3: #e0b860;
-  --vp-c-brand-soft: rgba(212, 160, 74, 0.15);
-}
 
-/* ── 暗色主题（默认） ── */
-.dark {
-  --vp-c-bg: #0d0d14;
-  --vp-c-bg-alt: #12121c;
-  --vp-c-bg-elv: #181826;
-  --vp-c-bg-soft: #161620;
-  --vp-c-text: #e6e1d6;
-  --vp-c-text-1: #e6e1d6;
-  --vp-c-text-2: #a09eae;
-  --vp-c-text-3: #6b6a7a;
-  --vp-c-border: #2a2a3e;
-  --vp-c-divider: #232338;
-  --vp-c-gutter: #1a1a2e;
-  --vp-button-alt-bg: #1e1e32;
-  --vp-button-alt-text: #e6e1d6;
-  --vp-button-alt-hover-bg: #2a2a42;
-  --vp-c-mute: #1e1e32;
-  --vp-c-mute-hover: #2a2a42;
-  --vp-code-block-bg: #14141f;
-  --vp-code-bg: #1a1a2a;
-  --vp-code-copy-code-bg: #1a1a2a;
-  --vp-code-copy-code-hover-bg: #2a2a42;
-  --vp-nav-bg-color: rgba(13, 13, 20, 0.85);
-  --vp-sidebar-bg-color: #0d0d14;
-  --vp-custom-block-info-bg: rgba(59, 130, 246, 0.08);
-  --vp-custom-block-tip-bg: rgba(212, 160, 74, 0.08);
-  --vp-custom-block-warning-bg: rgba(234, 179, 8, 0.08);
-  --vp-custom-block-danger-bg: rgba(239, 68, 68, 0.08);
-  --vp-badge-info-bg: rgba(59, 130, 246, 0.15);
-  --vp-badge-tip-bg: rgba(212, 160, 74, 0.15);
-}
-
-/* ── 亮色主题 ── */
-:root {
-  --vp-c-bg: #faf8f5;
-  --vp-c-bg-alt: #f5f1eb;
-  --vp-c-bg-elv: #ffffff;
-  --vp-c-bg-soft: #f8f5f0;
-  --vp-c-text: #2c2c35;
-  --vp-c-text-1: #2c2c35;
-  --vp-c-text-2: #6b6a7a;
-  --vp-c-text-3: #a09eae;
-  --vp-c-border: #e2ddd4;
-  --vp-c-divider: #e8e4dc;
-  --vp-c-gutter: #eeeae2;
-  --vp-button-alt-bg: #ffffff;
-  --vp-button-alt-text: #2c2c35;
-  --vp-button-alt-hover-bg: #f0ece4;
-  --vp-c-mute: #f0ece4;
-  --vp-c-mute-hover: #e8e2d8;
-  --vp-code-block-bg: #f5f1eb;
-  --vp-code-bg: #f0ece4;
-  --vp-code-copy-code-bg: #e8e4dc;
-  --vp-code-copy-code-hover-bg: #ddd8ce;
-  --vp-nav-bg-color: rgba(250, 248, 245, 0.85);
-  --vp-sidebar-bg-color: #faf8f5;
-  --vp-custom-block-info-bg: rgba(59, 130, 246, 0.05);
-  --vp-custom-block-tip-bg: rgba(212, 160, 74, 0.08);
-  --vp-custom-block-warning-bg: rgba(234, 179, 8, 0.06);
-  --vp-custom-block-danger-bg: rgba(239, 68, 68, 0.06);
+  /* 品牌色（纯蓝，极少出现） */
+  --vp-c-brand: #2563EB;
+  --vp-c-brand-1: #2563EB;
+  --vp-c-brand-2: #1D4ED8;
+  --vp-c-brand-3: #3B82F6;
+  --vp-c-brand-soft: rgba(37, 99, 235, 0.08);
 }
 
 /* ═══════════════════════════════════════════
-   排版增强
+   亮色主题（默认）
    ═══════════════════════════════════════════ */
 
-/* 带衬线标题 */
+:root {
+  --vp-c-bg: #FFFFFF;
+  --vp-c-bg-alt: #F8FAFC;
+  --vp-c-bg-elv: #FFFFFF;
+  --vp-c-bg-soft: #F9FAFB;
+
+  --vp-c-text-1: #0F172A;
+  --vp-c-text-2: #475569;
+  --vp-c-text-3: #94A3B8;
+
+  --vp-c-border: #E2E8F0;
+  --vp-c-divider: #F1F5F9;
+  --vp-c-gutter: #F8FAFC;
+
+  --vp-button-alt-bg: #FFFFFF;
+  --vp-button-alt-text: #0F172A;
+  --vp-button-alt-hover-bg: #F8FAFC;
+
+  --vp-c-mute: #F8FAFC;
+  --vp-c-mute-hover: #F1F5F9;
+
+  --vp-code-block-bg: #F8FAFC;
+  --vp-code-bg: #F1F5F9;
+  --vp-code-copy-code-bg: #EEF2F6;
+  --vp-code-copy-code-hover-bg: #E2E8F0;
+
+  --vp-nav-bg-color: rgba(255, 255, 255, 0.8);
+  --vp-sidebar-bg-color: #FFFFFF;
+
+  --vp-custom-block-info-bg: rgba(37, 99, 235, 0.04);
+  --vp-custom-block-tip-bg: rgba(34, 197, 94, 0.06);
+  --vp-custom-block-warning-bg: rgba(245, 158, 11, 0.06);
+  --vp-custom-block-danger-bg: rgba(239, 68, 68, 0.06);
+
+  --vp-badge-info-bg: rgba(37, 99, 235, 0.08);
+  --vp-badge-tip-bg: rgba(34, 197, 94, 0.1);
+
+  --vp-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --vp-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --vp-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.08);
+
+  /* VitePress 内置变量覆盖 */
+  --vp-c-gray-1: #0F172A;
+  --vp-c-gray-2: #334155;
+  --vp-c-gray-3: #64748B;
+  --vp-c-gray-soft: rgba(15, 23, 42, 0.06);
+}
+
+/* ═══════════════════════════════════════════
+   暗色主题
+   ═══════════════════════════════════════════ */
+
+html.dark {
+  --vp-c-bg: #0F172A;
+  --vp-c-bg-alt: #1E293B;
+  --vp-c-bg-elv: #1E293B;
+  --vp-c-bg-soft: #162032;
+
+  --vp-c-text-1: #F1F5F9;
+  --vp-c-text-2: #94A3B8;
+  --vp-c-text-3: #64748B;
+
+  --vp-c-border: #334155;
+  --vp-c-divider: #1E293B;
+  --vp-c-gutter: #162032;
+
+  --vp-button-alt-bg: #1E293B;
+  --vp-button-alt-text: #F1F5F9;
+  --vp-button-alt-hover-bg: #334155;
+
+  --vp-c-mute: #1E293B;
+  --vp-c-mute-hover: #334155;
+
+  --vp-code-block-bg: #131C2E;
+  --vp-code-bg: #1A2740;
+  --vp-code-copy-code-bg: #1A2740;
+  --vp-code-copy-code-hover-bg: #243452;
+
+  --vp-nav-bg-color: rgba(15, 23, 42, 0.82);
+  --vp-sidebar-bg-color: #0F172A;
+
+  --vp-custom-block-info-bg: rgba(37, 99, 235, 0.08);
+  --vp-custom-block-tip-bg: rgba(34, 197, 94, 0.08);
+  --vp-custom-block-warning-bg: rgba(245, 158, 11, 0.08);
+  --vp-custom-block-danger-bg: rgba(239, 68, 68, 0.08);
+
+  --vp-badge-info-bg: rgba(37, 99, 235, 0.14);
+  --vp-badge-tip-bg: rgba(34, 197, 94, 0.14);
+
+  --vp-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --vp-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --vp-shadow-3: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  --vp-c-gray-1: #F1F5F9;
+  --vp-c-gray-2: #CBD5E1;
+  --vp-c-gray-3: #64748B;
+  --vp-c-gray-soft: rgba(241, 245, 249, 0.06);
+}
+
+/* ═══════════════════════════════════════════
+   排版
+   ═══════════════════════════════════════════ */
+
 h1, h2, h3, h4 {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-family: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
 }
 
 h1 {
-  font-size: 2.5rem !important;
+  font-size: 2.25rem !important;
   line-height: 1.2 !important;
+  color: var(--vp-c-text-1);
 }
 
 h2 {
-  font-size: 1.65rem !important;
+  font-size: 1.5rem !important;
   border-bottom: none !important;
   padding-bottom: 0 !important;
   margin-top: 2.5em !important;
-  color: var(--vp-c-brand-1) !important;
+  font-weight: 600;
 }
 
 h3 {
-  font-size: 1.2rem !important;
+  font-size: 1.15rem !important;
   margin-top: 2em !important;
+  font-weight: 600;
 }
 
-/* ── 正文排版 ── */
+/* ── 正文 ── */
 .vp-doc p {
-  line-height: 1.8;
+  line-height: 1.75;
   margin: 1.2em 0;
+  color: var(--vp-c-text-2);
 }
 
 .vp-doc a {
   font-weight: 500;
+  color: var(--vp-c-brand-1);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
+  transition: color 0.15s;
 }
 
 .vp-doc a:hover {
-  border-bottom-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-2);
 }
 
 /* ── 代码块 ── */
 .vp-doc div[class*='language-'] {
   border-radius: 8px;
   margin: 1.5em 0;
-  border: 1px solid var(--vp-c-border);
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: none;
 }
 
 .vp-doc code {
   font-family: var(--vp-font-family-mono);
   font-size: 0.85em;
-  padding: 0.2em 0.4em;
+  padding: 0.15em 0.35em;
   border-radius: 4px;
-}
-
-/* ── 行号 ── */
-.vp-doc .line-numbers-wrapper {
-  border-right: 1px solid var(--vp-c-divider);
+  background: var(--vp-code-bg);
+  color: var(--vp-c-text-1);
 }
 
 /* ── 引用块 ── */
 .vp-doc blockquote {
-  border-left: 3px solid var(--vp-c-brand-1);
+  border-left: 2px solid var(--vp-c-border);
   padding: 0.5em 1em;
   margin: 1.5em 0;
-  background: var(--vp-c-bg-soft);
-  border-radius: 0 6px 6px 0;
+  color: var(--vp-c-text-2);
+  font-style: italic;
 }
 
 .vp-doc blockquote p {
-  margin: 0.5em 0;
+  margin: 0.4em 0;
 }
 
 /* ── 表格 ── */
@@ -161,35 +205,42 @@ h3 {
 }
 
 .vp-doc th {
-  background: var(--vp-c-bg-soft);
   font-weight: 600;
   text-align: left;
+  color: var(--vp-c-text-1);
+  border-bottom: 2px solid var(--vp-c-border);
 }
 
 .vp-doc th, .vp-doc td {
-  border: 1px solid var(--vp-c-divider);
-  padding: 0.6em 1em;
+  padding: 0.65em 1em;
+  border-bottom: 1px solid var(--vp-c-divider);
 }
 
-.vp-doc tr:nth-child(2n) {
-  background: var(--vp-c-bg-soft);
+.vp-doc th:first-child, .vp-doc td:first-child {
+  padding-left: 0;
 }
 
 /* ── 自定义块 ── */
 .custom-block {
-  border-radius: 6px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--vp-c-divider) !important;
+  font-size: 0.9em;
 }
 
-.custom-block-title {
-  font-family: 'Playfair Display', serif;
-  font-weight: 600;
+.custom-block.tip {
+  border-left: 2px solid #22C55E !important;
 }
 
-/* ── 高亮标记行 ── */
-.vp-doc .highlighted-word {
-  background: var(--vp-c-brand-soft);
-  border-radius: 3px;
-  padding: 0 2px;
+.custom-block.info {
+  border-left: 2px solid var(--vp-c-brand-1) !important;
+}
+
+.custom-block.warning {
+  border-left: 2px solid #F59E0B !important;
+}
+
+.custom-block.danger {
+  border-left: 2px solid #EF4444 !important;
 }
 
 /* ═══════════════════════════════════════════
@@ -199,11 +250,27 @@ h3 {
 .VPNavBar {
   border-bottom: 1px solid var(--vp-c-divider) !important;
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .VPNavBar .title {
-  font-family: 'Playfair Display', serif !important;
-  font-size: 1.2rem !important;
+  font-family: 'DM Sans', 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem !important;
+  letter-spacing: -0.02em;
+}
+
+.VPNavBarMenuLink {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.VPNavBarMenuLink:hover {
+  color: var(--vp-c-brand-1) !important;
+}
+
+.VPNavBarMenuLink.active {
+  color: var(--vp-c-text-1) !important;
 }
 
 /* ═══════════════════════════════════════════
@@ -211,90 +278,173 @@ h3 {
    ═══════════════════════════════════════════ */
 
 .VPSidebar {
-  padding-top: 1em !important;
+  padding-top: 1.5em !important;
 }
 
 .VPSidebarItem .text {
-  font-size: 0.9em !important;
+  font-size: 0.88em !important;
   line-height: 1.5;
+  font-weight: 450;
 }
 
-.VPSidebarItem.is-active .text {
+.VPSidebarItem.is-active > .item > .text {
   color: var(--vp-c-brand-1) !important;
+  font-weight: 550;
 }
 
 /* ── 组标题 ── */
 .VPSidebarItem.level-0 > .item .text {
-  font-family: 'Playfair Display', serif !important;
-  font-size: 0.95em !important;
+  font-family: 'DM Sans', 'Inter', sans-serif;
+  font-size: 0.8em !important;
   font-weight: 600 !important;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--vp-c-text-3);
+}
+
+/* ── 侧栏分割线 ── */
+.VPSidebarItem.level-0 {
+  padding-bottom: 0.6em;
+  margin-bottom: 0.6em;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.VPSidebarItem.level-0:last-child {
+  border-bottom: none;
 }
 
 /* ═══════════════════════════════════════════
    首页 Hero
    ═══════════════════════════════════════════ */
 
-.VPHero .name,
-.VPHero .text,
-.VPHero .tagline {
-  font-family: 'Playfair Display', serif !important;
+.VPHero {
+  padding: 5rem 0 3.5rem !important;
 }
 
 .VPHero .name {
+  font-family: 'DM Sans', 'Inter', sans-serif;
+  font-weight: 700;
   font-size: 3.2rem !important;
   line-height: 1.1 !important;
+  color: var(--vp-c-text-1);
+  letter-spacing: -0.04em;
 }
 
 .VPHero .text {
-  font-size: 1.8rem !important;
-  color: var(--vp-c-brand-1) !important;
+  font-family: 'DM Sans', 'Inter', sans-serif;
+  font-size: 1.6rem !important;
+  font-weight: 500;
+  color: var(--vp-c-text-2) !important;
+  letter-spacing: -0.02em;
 }
 
 .VPHero .tagline {
-  font-size: 1.15rem !important;
-  line-height: 1.6 !important;
-  color: var(--vp-c-text-2) !important;
+  font-size: 1.05rem !important;
+  line-height: 1.7 !important;
+  color: var(--vp-c-text-3) !important;
+  max-width: 520px;
+  margin: 0 auto;
 }
 
-/* ── Homepage 按钮 ── */
+/* ── Hero 按钮 ── */
 .VPHero .VPButton.brand {
   background: var(--vp-c-brand-1) !important;
-  border-color: var(--vp-c-brand-1) !important;
-  color: #0d0d14 !important;
+  border: none !important;
+  color: #FFFFFF !important;
   font-weight: 600 !important;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.VPHero .VPButton.brand:hover {
+  background: var(--vp-c-brand-2) !important;
 }
 
 .VPHero .VPButton.alt {
-  border-color: var(--vp-c-brand-1) !important;
-  color: var(--vp-c-brand-1) !important;
+  border: 1.5px solid var(--vp-c-border) !important;
+  color: var(--vp-c-text-1) !important;
+  font-weight: 500 !important;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.VPHero .VPButton.alt:hover {
+  border-color: var(--vp-c-text-1) !important;
 }
 
 /* ═══════════════════════════════════════════
-   Feature Grid (首页特性卡片)
+   Feature 卡片（首页）
    ═══════════════════════════════════════════ */
 
 .VPFeature {
-  border: 1px solid var(--vp-c-border) !important;
-  border-radius: 10px !important;
-  transition: transform 0.2s, box-shadow 0.2s !important;
-  background: var(--vp-c-bg-elv) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  background: var(--vp-c-bg) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s, transform 0.2s;
 }
 
 .VPFeature:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
 .VPFeature .icon {
-  background: var(--vp-c-brand-soft) !important;
-  color: var(--vp-c-brand-1) !important;
+  background: transparent !important;
+  font-size: 1.4rem;
+  width: auto;
+  height: auto;
+  display: block;
+  margin-bottom: 4px;
 }
 
 .VPFeature .title {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'DM Sans', 'Inter', sans-serif;
   font-weight: 600 !important;
+  font-size: 1rem !important;
+  color: var(--vp-c-text-1);
+  margin-bottom: 4px;
+}
+
+.VPFeature .details {
+  color: var(--vp-c-text-3) !important;
+  line-height: 1.6 !important;
+  font-size: 0.88rem;
+}
+
+.VPFeature .link-text {
+  color: var(--vp-c-brand-1) !important;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════
+   搜索
+   ═══════════════════════════════════════════ */
+
+.DocSearch-Button {
+  background: var(--vp-c-bg-alt) !important;
+  border: 1px solid var(--vp-c-border) !important;
+  border-radius: 8px !important;
+  font-size: 0.88rem;
+}
+
+.DocSearch-Button:hover {
+  border-color: var(--vp-c-text-3) !important;
+}
+
+/* ═══════════════════════════════════════════
+   上一页 / 下一页
+   ═══════════════════════════════════════════ */
+
+.VPDocFooter .prev,
+.VPDocFooter .next {
+  font-weight: 500;
+}
+
+.VPDocFooter .pager-link:hover .title {
+  color: var(--vp-c-brand-1) !important;
 }
 
 /* ═══════════════════════════════════════════
@@ -304,6 +454,8 @@ h3 {
 .VPFooter {
   border-top: 1px solid var(--vp-c-divider) !important;
   padding: 1.5em 0 !important;
+  font-size: 0.82rem;
+  color: var(--vp-c-text-3);
 }
 
 /* ═══════════════════════════════════════════
@@ -311,16 +463,16 @@ h3 {
    ═══════════════════════════════════════════ */
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--vp-c-bg);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--vp-c-border);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -332,8 +484,18 @@ h3 {
    ═══════════════════════════════════════════ */
 
 ::selection {
-  background: var(--vp-c-brand-soft);
+  background: rgba(37, 99, 235, 0.15);
   color: var(--vp-c-text-1);
+}
+
+/* ═══════════════════════════════════════════
+   焦点
+   ═══════════════════════════════════════════ */
+
+:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 
 /* ═══════════════════════════════════════════
@@ -342,11 +504,15 @@ h3 {
 
 @media (max-width: 640px) {
   h1 {
-    font-size: 1.8rem !important;
+    font-size: 1.7rem !important;
   }
 
   h2 {
-    font-size: 1.35rem !important;
+    font-size: 1.25rem !important;
+  }
+
+  .VPHero {
+    padding: 3rem 0 2rem !important;
   }
 
   .VPHero .name {
@@ -354,6 +520,11 @@ h3 {
   }
 
   .VPHero .text {
-    font-size: 1.3rem !important;
+    font-size: 1.2rem !important;
+  }
+
+  .VPHero .tagline {
+    font-size: 0.92rem !important;
+    max-width: 100%;
   }
 }
