@@ -8,9 +8,6 @@ hero:
   name: Skills Lab
   text: Agent Skills 源码学习工坊
   tagline: 用"拆解源码"的方式，从零掌握 Agent Skills 生态系统的设计原理和工程实现。Skills CLI + Superpowers 两个开源项目的完整源码级教学文档。
-  image:
-    src: /favicon.svg
-    alt: Skills Lab
   actions:
     - theme: brand
       text: 开始学习
