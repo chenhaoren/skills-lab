@@ -46,7 +46,8 @@ site/
 │       ├── index.ts         # 主题入口
 │       └── style.css        # 自定义样式（暗色学术主题）
 ├── public/
-│   └── favicon.svg          # 站点图标
+│   ├── favicon.svg          # 站点图标
+│   └── icons/               # SVG 图标集
 ├── guide/                   # 学习指南
 │   ├── 00-学习路线图.md
 │   └── 04-全体系源码级拆解.md
@@ -85,8 +86,8 @@ cp ../docs/跨项目/*.md cross/
 
 样式在 `.vitepress/theme/style.css` 中，基于 CSS 变量覆盖 VitePress 默认主题：
 
-- 默认暗色主题，支持亮暗切换
-- 标题使用 Playfair Display 衬线字体
+- 极光白主题，支持亮暗切换
+- 标题使用 DM Sans + Inter 字体
 - 正文使用 Inter 无衬线字体
 - 代码使用 JetBrains Mono 等宽字体
-- 金色强调色（#d4a04a）
+- 蓝色强调色（#2563EB）
